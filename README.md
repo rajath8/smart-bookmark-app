@@ -34,3 +34,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Issues encountered during the development.
+
+1.After configuring Google OAuth, login failed due to redirect URI mismatch 
+    configured the correct Site URL and Redirect URLs inside Supabase Authentication settings.
+
+2.Bookmarks were not updating instantly in the same tab without refreshing the page
+    Immediately updated local state after insert/delete.
+    Used Supabase Realtime only for cross-tab synchronization.
+
+3.Insert and delete operations failed silently
+   Created RLS policies using auth.uid() = user_id Ensuring users can only access their own bookmarks.
+
+4.After login redirect, session was not detected immediately
+   Added onAuthStateChange listener in the root component to keep user state synchronized.
+
+5.Realtime events were not firing initially
+   Enabled the bookmarks table inside supabase_realtime
