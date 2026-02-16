@@ -52,3 +52,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 5.Realtime events were not firing initially
    Enabled the bookmarks table inside supabase_realtime
+
+## Live Demo
+
+https://smart-bookmark-app-five-eta.vercel.app
